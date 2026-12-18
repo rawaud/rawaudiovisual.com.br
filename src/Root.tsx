@@ -2,6 +2,8 @@ import { Composition } from "remotion";
 import { Reels } from "./Reels";
 import { PreviaEstilo } from "./estilos/Previa";
 import { DURACAO_REELS01, Reels01 } from "./reels01/Reels01";
+import { PreviaPalavraChaveKleber } from "./clientes/kleber/PreviaPalavraChave";
+import { KLEBER } from "./clientes/kleber/config";
 import { ALTURA, FPS, LARGURA } from "./config";
 
 export const RemotionRoot: React.FC = () => {
@@ -29,6 +31,19 @@ export const RemotionRoot: React.FC = () => {
       width={LARGURA}
       height={ALTURA}
     />
+    {/* Cliente Dr. Kleber Kurimori (YouTube 16:9) */}
+    {(["A", "B", "C"] as const).map((opcao) => (
+      <Composition
+        key={`kleber${opcao}`}
+        id={`KleberPalavraChave${opcao}`}
+        component={PreviaPalavraChaveKleber}
+        defaultProps={{ opcao }}
+        durationInFrames={KLEBER.fps * 3}
+        fps={KLEBER.fps}
+        width={KLEBER.largura}
+        height={KLEBER.altura}
+      />
+    ))}
     <Composition
       id="Reels01"
       component={Reels01}

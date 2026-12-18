@@ -12,6 +12,7 @@ Nome completo usado na marca: **Dr. Kleber Tetsuo Kurimori**, cirurgião plásti
 - **Branco:** `#FFFFFF` (textos sobre o azul)
 
 ## 2. Fontes
+- **Provisória: Poppins** (Google Fonts, parecida) até chegarem os arquivos da Mont.
 - **Mont** (Fontfabric), a mesma dos vídeos da CENSK. Não é do Google Fonts: usar os arquivos da fonte enviados pela clínica, em `assets/fontes/` (a receber).
 - Hierarquia pelo peso: palavras-chave em Mont Bold/Heavy; textos de apoio em Mont Regular/Light.
 
