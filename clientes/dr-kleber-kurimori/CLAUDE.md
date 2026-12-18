@@ -16,7 +16,7 @@ Projeto de um **cliente** da usuária. Segue o mesmo método do guia (ordem dos 
 ## Conteúdo médico (publicidade médica — Resolução CFM 2.336/2023)
 - Textos na tela **não prometem resultado**, não usam sensacionalismo nem superlativos ("o melhor", "garantido", "sem dor").
 - **Antes e depois:** só com material e autorização fornecidos pelo cliente; não montar por conta própria. Em caso de dúvida, perguntar à usuária.
-- Nome do médico sempre correto: **Dr. Kleber Kurimori**. CRM/RQE na tela apenas se o cliente fornecer.
+- Nome do médico sempre correto: **Dr. Kleber Kurimori** (completo: **Dr. Kleber Tetsuo Kurimori**). Marca da clínica: **CENSK**. CRM/RQE na tela apenas se o cliente fornecer.
 - Não inventar dados, estatísticas nem termos técnicos que ele não falou.
 
 ## Ao exportar
