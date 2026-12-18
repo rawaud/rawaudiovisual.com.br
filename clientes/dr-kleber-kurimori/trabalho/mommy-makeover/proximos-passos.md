@@ -26,3 +26,9 @@ Passos: buscar opções no Envato → mostrar miniaturas para a usuária escolhe
 Atenção: durante a cena de apoio a logo CENSK (gravada no vídeo) some; se o cliente mandar a logo em PNG, colocar por cima.
 
 Exportar para `entregas/` só depois de "pode exportar". Lembrete do diagnóstico Nacrê só na conversa.
+
+## Atualização — imagens de apoio feitas
+- 8 vídeos do Envato licenciados no projeto "CENSK – Mommy Makeover" (em `assets/apoio/`, fora do git; brutos 4K em `assets/apoio/brutos/`).
+- Presos à fala em `src/clientes/kleber/MommyMakeover.tsx` (lista `APOIOS`), terminando antes de cada palavra-chave.
+- Quadros e trecho 0:15–1:05 aprovados; prévia inteira em `entregas/previas/mommy-makeover-apoio-previa.mp4`.
+- Falta: aprovação do vídeo inteiro → "pode exportar". Possível troca da imagem da equipe (rostos olhando para a câmera) pela das luvas.
