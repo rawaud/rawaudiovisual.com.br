@@ -1,4 +1,4 @@
-# Mommy Makeover: palavras-chave (aguardando aprovação)
+# Mommy Makeover: palavras-chave (aprovada; posição: ao lado do Dr., alternando lados)
 
 Estilo A (editorial): apoio fino branco + palavra-chave dourada + linha dourada, lado esquerdo.
 Tempos tirados da fala (transcrição com tempo por palavra). Termos só do que ele falou (CFM).

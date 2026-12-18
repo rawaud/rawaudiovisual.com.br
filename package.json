@@ -8,7 +8,8 @@
     "previa": "remotion studio",
     "render": "remotion render Reels entregas/reels-final.mp4",
     "still": "remotion still Reels entregas/quadro.png --frame=0",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "kleber:mommy": "remotion render KleberMommyMakeover clientes/dr-kleber-kurimori/entregas/mommy-makeover.mp4 --public-dir=clientes/dr-kleber-kurimori"
   },
   "dependencies": {
     "@remotion/cli": "4.0.544",

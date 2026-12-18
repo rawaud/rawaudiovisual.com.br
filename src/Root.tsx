@@ -4,6 +4,7 @@ import { PreviaEstilo } from "./estilos/Previa";
 import { DURACAO_REELS01, Reels01 } from "./reels01/Reels01";
 import { PreviaPalavraChaveKleber } from "./clientes/kleber/PreviaPalavraChave";
 import { KLEBER } from "./clientes/kleber/config";
+import { DURACAO_MOMMY, FPS_MOMMY, MommyMakeover } from "./clientes/kleber/MommyMakeover";
 import { ALTURA, FPS, LARGURA } from "./config";
 
 export const RemotionRoot: React.FC = () => {
@@ -44,6 +45,14 @@ export const RemotionRoot: React.FC = () => {
         height={KLEBER.altura}
       />
     ))}
+    <Composition
+      id="KleberMommyMakeover"
+      component={MommyMakeover}
+      durationInFrames={Math.round(DURACAO_MOMMY * FPS_MOMMY)}
+      fps={FPS_MOMMY}
+      width={KLEBER.largura}
+      height={KLEBER.altura}
+    />
     <Composition
       id="Reels01"
       component={Reels01}
