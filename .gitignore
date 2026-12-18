@@ -8,3 +8,10 @@ entregas/*
 !entregas/.gitkeep
 referencias/videos/
 assets/trabalho/
+# Clientes: vídeos pesados fora do git
+clientes/*/originais/*
+!clientes/*/originais/.gitkeep
+clientes/*/entregas/*
+!clientes/*/entregas/.gitkeep
+clientes/*/assets/trabalho/
+clientes/*/referencias/videos/

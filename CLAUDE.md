@@ -63,3 +63,7 @@ Responder com: caminho do MP4 em `entregas/`, duração, o checklist conferido (
 - Legenda: linha de até 3 palavras que aparece **inteira de uma vez** (sem palavra por palavra), tamanho constante, seguindo as pausas da fala e sem sobrar palavra sozinha.
 - Gancho: o trecho da fala que já está escrito no gancho **não recebe legenda**; o gancho fica na tela até o primeiro corte.
 - Não usar palavra em tela cheia (fundo vermelho) no pedido final; manter como legenda normal.
+
+## Clientes
+- Vídeos de clientes ficam em `clientes/<nome>/`, cada um com o seu próprio CLAUDE.md e identidade. **Não misturar** a identidade da usuária com a dos clientes.
+- `clientes/dr-kleber-kurimori/`: YouTube horizontal 1920×1080, cirurgia plástica.
