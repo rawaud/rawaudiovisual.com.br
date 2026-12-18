@@ -11,10 +11,15 @@ Nome completo usado na marca: **Dr. Kleber Tetsuo Kurimori**, cirurgião plásti
 - **Dourado/areia:** `#D9AE7C` (destaques, nome do médico, arcos)
 - **Branco:** `#FFFFFF` (textos sobre o azul)
 
-## 2. Fontes: a definir
-Títulos do feed: sans-serif geométrica, grossa e compacta. Logo CENSK: fina, espaçada.
+## 2. Fontes
+- **Mont** (Fontfabric), a mesma dos vídeos da CENSK. Não é do Google Fonts: usar os arquivos da fonte enviados pela clínica, em `assets/fontes/` (a receber).
+- Hierarquia pelo peso: palavras-chave em Mont Bold/Heavy; textos de apoio em Mont Regular/Light.
 
-## 3. Legenda: a definir
+## 3. Texto na tela
+- **Sem legenda** (vídeo de YouTube).
+- **Mais palavras-chave na tela:** termos importantes da fala aparecem como destaque no momento em que ele fala, sempre dentro da área segura e sem tapar o rosto.
+- Cores: branco sobre o vídeo, dourado `#D9AE7C` para o destaque; azul-marinho `#072052` como apoio (tarjas/fundos).
+
 ## 4. Ritmo: a definir
 ## 5. Som: a definir
 ## 6. Tom de voz: a definir
