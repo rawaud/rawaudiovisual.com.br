@@ -46,6 +46,29 @@ const CHAVES: Chave[] = [
   { ancora: "saudável", aprox: 241.3, apoio: "paciente previamente", chave: "SAUDÁVEL" },
 ];
 
+// Imagens de apoio (Envato, licenciadas para "CENSK – Mommy Makeover"),
+// em tela cheia, presas à palavra da fala. Terminam antes da próxima
+// palavra-chave para não cobrir o texto. Arquivos em assets/apoio/.
+type Apoio = {
+  ancora: string;
+  aprox: number;
+  arquivo: string;
+  noClipe: number; // segundo do clipe de onde começa o trecho usado
+};
+
+const APOIOS: Apoio[] = [
+  { ancora: "alimentação", aprox: 19.3, arquivo: "01-alimentacao.mp4", noClipe: 1 },
+  { ancora: "criança", aprox: 22.3, arquivo: "02-mae-filha.mp4", noClipe: 2 },
+  { ancora: "demanda", aprox: 54.9, arquivo: "03-academia.mp4", noClipe: 3 },
+  { ancora: "praia", aprox: 57.4, arquivo: "04-praia.mp4", noClipe: 3 },
+  { ancora: "quantidade", aprox: 123.4, arquivo: "05-cirurgioes.mp4", noClipe: 2 },
+  { ancora: "ativas", aprox: 173.7, arquivo: "06-corrida.mp4", noClipe: 12 },
+  { ancora: "cirurgia", aprox: 195.8, arquivo: "07-equipe.mp4", noClipe: 0 },
+  { ancora: "mobiliza", aprox: 216.3, arquivo: "08-recuperacao.mp4", noClipe: 3 },
+];
+const DURACAO_APOIO = 3.5; // s (encurta se vier palavra-chave ou outra imagem antes)
+const FOLGA = 0.15; // s entre o fim da imagem e a próxima palavra-chave
+
 const DURACAO_CHAVE = 3; // s na tela (encurta se a próxima vier antes)
 const VIDEO = staticFile("originais/mommy-makeover.mp4");
 const { dourado, branco } = KLEBER.cores;
@@ -56,14 +79,48 @@ for (const s of transcricao as unknown as { words: [number, number, string][] }[
   for (const [inicio, , texto] of s.words) PALAVRAS.push({ inicio, texto: limpar(texto) });
 }
 
-const INICIOS: number[] = CHAVES.map((c) => {
-  const alvo = limpar(c.ancora);
+const naFala = (ancora: string, aprox: number) => {
+  const alvo = limpar(ancora);
   const achadas = PALAVRAS.filter((p) => p.texto === alvo);
-  if (!achadas.length) throw new Error(`Âncora não encontrada na fala: ${c.ancora}`);
+  if (!achadas.length) throw new Error(`Âncora não encontrada na fala: ${ancora}`);
   return achadas.reduce((a, b) =>
-    Math.abs(b.inicio - c.aprox) < Math.abs(a.inicio - c.aprox) ? b : a,
+    Math.abs(b.inicio - aprox) < Math.abs(a.inicio - aprox) ? b : a,
   ).inicio;
+};
+
+const INICIOS: number[] = CHAVES.map((c) => naFala(c.ancora, c.aprox));
+
+const APOIO_INICIOS: number[] = APOIOS.map((a) => naFala(a.ancora, a.aprox));
+const APOIO_DURACOES: number[] = APOIO_INICIOS.map((ini, i) => {
+  const limites = [
+    ini + DURACAO_APOIO,
+    APOIO_INICIOS[i + 1] ?? DURACAO_MOMMY,
+    ...INICIOS.filter((k) => k > ini).map((k) => k - FOLGA),
+  ];
+  return Math.min(...limites) - ini;
 });
+
+const ImagemApoio: React.FC<{ a: Apoio; dur: number }> = ({ a, dur }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const total = dur * fps;
+  // entra e sai com fusão curta; zoom lento para não ficar parado
+  const opacidade = interpolate(frame, [0, 6, total - 6, total], [0, 1, 1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const zoom = interpolate(frame, [0, total], [1, 1.06]);
+  return (
+    <AbsoluteFill style={{ opacity: opacidade, overflow: "hidden" }}>
+      <OffthreadVideo
+        src={staticFile(`assets/apoio/${a.arquivo}`)}
+        startFrom={Math.round(a.noClipe * fps)}
+        muted
+        style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${zoom})` }}
+      />
+    </AbsoluteFill>
+  );
+};
 
 const suave = (frame: number, de: number, ate: number) =>
   interpolate(frame, [de, ate], [0, 1], {
@@ -164,6 +221,16 @@ export const MommyMakeover: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
       <OffthreadVideo src={VIDEO} />
+      {APOIOS.map((a, i) => (
+        <Sequence
+          key={a.arquivo}
+          from={Math.round(APOIO_INICIOS[i] * fps)}
+          durationInFrames={Math.round(APOIO_DURACOES[i] * fps)}
+          layout="none"
+        >
+          <ImagemApoio a={a} dur={APOIO_DURACOES[i]} />
+        </Sequence>
+      ))}
       {CHAVES.map((c, i) => {
         const inicio = INICIOS[i];
         const proxima = INICIOS[i + 1] ?? DURACAO_MOMMY;
@@ -184,3 +251,4 @@ export const MommyMakeover: React.FC = () => {
 };
 
 export const MOMENTOS_CHAVES = INICIOS;
+export const MOMENTOS_APOIO = APOIO_INICIOS.map((ini, i) => ({ ini, dur: APOIO_DURACOES[i] }));
