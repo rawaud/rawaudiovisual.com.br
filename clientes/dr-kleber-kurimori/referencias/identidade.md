@@ -21,6 +21,13 @@ Nome completo usado na marca: **Dr. Kleber Tetsuo Kurimori**, cirurgião plásti
 - **Mais palavras-chave na tela:** termos importantes da fala aparecem como destaque no momento em que ele fala, sempre dentro da área segura e sem tapar o rosto.
 - Cores: branco sobre o vídeo, dourado `#D9AE7C` para o destaque; azul-marinho `#072052` como apoio (tarjas/fundos).
 
+### Estilo de palavra-chave escolhido: opção A (editorial)
+- Frase de apoio fina (peso 300) em azul-marinho `#072052` + palavra-chave grande (peso 800) em dourado `#D9AE7C`, com linha dourada fina embaixo.
+- Direto sobre o vídeo, no lado livre do quadro (o médico fica do outro lado), dentro da área segura.
+- Entra com fade e leve subida; a linha dourada cresce em seguida.
+- Atenção: sobre fundo escuro, trocar o apoio azul por branco (testar no quadro parado com o vídeo real).
+- Código: `src/clientes/kleber/PreviaPalavraChave.tsx` (opção A).
+
 ## 4. Ritmo: a definir
 ## 5. Som: a definir
 ## 6. Tom de voz: a definir
